@@ -1,0 +1,458 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Tokens ───────────────────────── */
+:root {
+  --cream: #fff5ea;
+  --peach: #ffd6c2;
+  --coral: #f28b6b;
+  --coral-deep: #d9684a;
+  --mint: #bfe5d3;
+  --sage: #6fb597;
+  --butter: #ffe49e;
+  --sky: #bfd6f5;
+  --lavender: #d3c2f2;
+  --grape: #8a6fd1;
+  --pink: #f9bcc8;
+  --cocoa: #4a3426;
+  --cocoa-soft: #6b4f3e;
+  --white: #ffffff;
+
+  /* deep tones for large display letters (>= 3:1 on cream) */
+  --deep-coral: #c4573a;
+  --deep-grape: #6e52be;
+  --deep-sage: #3d8a66;
+  --deep-sky: #3e6db0;
+  --deep-pink: #c2476a;
+  --deep-butter: #b07a12;
+
+  --shade: 190, 120, 90;
+  --clay-out: 12px 18px 32px rgba(var(--shade), 0.25);
+  --clay-hi: inset 6px 6px 12px rgba(255, 255, 255, 0.9);
+  --clay-lo: inset -8px -10px 18px rgba(var(--shade), 0.2);
+  --clay-rim: 0 1px 0 rgba(255, 255, 255, 0.7);
+  --clay-shadow: var(--clay-out), var(--clay-hi), var(--clay-lo), var(--clay-rim);
+  --clay-shadow-sm: 6px 9px 16px rgba(var(--shade), 0.25), inset 4px 4px 8px rgba(255, 255, 255, 0.85),
+    inset -5px -6px 10px rgba(var(--shade), 0.2), var(--clay-rim);
+  --clay-pressed: 2px 3px 6px rgba(var(--shade), 0.2), inset 6px 8px 14px rgba(var(--shade), 0.3),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+  --clay-groove: inset 3px 4px 8px rgba(var(--shade), 0.35), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dock-h: 76px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-peach: var(--peach);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-mint: var(--mint);
+  --color-sage: var(--sage);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --color-lavender: var(--lavender);
+  --color-grape: var(--grape);
+  --color-pink: var(--pink);
+  --color-cocoa: var(--cocoa);
+  --color-cocoa-soft: var(--cocoa-soft);
+  --color-deep-grape: var(--deep-grape);
+  --color-deep-coral: var(--deep-coral);
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+@layer base {
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: var(--cream);
+  color: var(--cocoa);
+  scrollbar-width: none;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+body {
+  background: var(--cream);
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100svh;
+}
+@media (min-width: 768px) {
+  body {
+    font-size: 18px;
+  }
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--cocoa);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+::selection {
+  background: var(--peach);
+  color: var(--cocoa);
+}
+:focus-visible {
+  outline: 4px solid var(--grape);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+.clay:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid var(--grape);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 10px rgba(138, 111, 209, 0.18), var(--clay-shadow-sm);
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+}
+
+/* inner scrollbars get clay thumbs */
+.clay-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--coral) transparent;
+}
+.clay-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.clay-scroll::-webkit-scrollbar-thumb {
+  background: radial-gradient(circle at 30% 30%, #ffc3ad, var(--coral));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* matte grain: one shared, static layer, desktop + high tier only */
+html[data-tier="high"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+@layer components {
+/* ───────────────────────── Clay surface ───────────────────────── */
+.clay {
+  --c: var(--peach);
+  --c-hi: color-mix(in oklab, var(--c), white 50%);
+  --c-lo: color-mix(in oklab, var(--c), rgb(var(--shade)) 22%);
+  --r: 36px;
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r);
+  background: radial-gradient(130% 110% at 18% 8%, var(--c-hi) 0%, var(--c) 42%, var(--c-lo) 100%);
+  box-shadow: var(--clay-shadow);
+  color: var(--cocoa);
+}
+.clay::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 7%;
+  top: 6%;
+  width: 46%;
+  height: 38%;
+  max-height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.clay--pill {
+  --r: 999px;
+  box-shadow: var(--clay-shadow-sm);
+}
+.clay--pill::before {
+  height: 50%;
+  top: 8%;
+  left: 10%;
+  width: 40%;
+}
+.clay--tile {
+  --r: 32px;
+}
+.clay--card {
+  --r: 40px;
+}
+.clay--sheet {
+  --r: 40px 40px 0 0;
+}
+.clay--blob {
+  --r: 46% 54% 52% 48% / 52% 44% 56% 48%;
+}
+.clay--dock {
+  --r: 36px;
+}
+.clay--input {
+  --r: 999px;
+  background: var(--cream);
+  box-shadow: var(--clay-groove);
+}
+.clay--input::before {
+  display: none;
+}
+.clay--groove {
+  box-shadow: var(--clay-groove);
+  background: color-mix(in oklab, var(--c), rgb(var(--shade)) 8%);
+}
+.clay--groove::before {
+  display: none;
+}
+.clay--button {
+  --r: 999px;
+  box-shadow: var(--clay-shadow-sm);
+  transition: transform 0.45s var(--spring), box-shadow 0.25s ease;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.clay--button::before {
+  height: 50%;
+  top: 8%;
+}
+@media (hover: hover) {
+  .clay--button:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+.clay--button:active,
+.clay--button[data-pressed="true"] {
+  transform: scale(0.94, 0.9);
+  box-shadow: var(--clay-pressed);
+  transition-duration: 0.08s;
+}
+
+.tone-cream { --c: var(--cream); }
+.tone-peach { --c: var(--peach); }
+.tone-coral { --c: var(--coral); }
+.tone-mint { --c: var(--mint); }
+.tone-sage { --c: var(--sage); }
+.tone-butter { --c: var(--butter); }
+.tone-sky { --c: var(--sky); }
+.tone-lavender { --c: var(--lavender); }
+.tone-grape { --c: var(--grape); }
+.tone-pink { --c: var(--pink); }
+.tone-white { --c: #fffdf9; }
+
+/* clay rope divider */
+.clay-rope {
+  height: 22px;
+  width: 100%;
+}
+
+}
+
+/* ───────────────────────── Clay letters ───────────────────────── */
+.clay-letter {
+  display: inline-block;
+  color: var(--lc);
+  background: linear-gradient(165deg, color-mix(in oklab, var(--lc), white 30%) 0%, var(--lc) 38%, color-mix(in oklab, var(--lc), black 12%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.04em 0 color-mix(in oklab, var(--lc), black 28%)) drop-shadow(0.05em 0.1em 0.08em rgba(var(--shade), 0.35));
+  transform-origin: 50% 90%;
+  will-change: transform;
+  padding: 0 0.01em;
+}
+html[data-tier="low"] .clay-letter {
+  will-change: auto;
+}
+
+/* ───────────────────────── Idle loops (paused off-screen) ───────────────────────── */
+.idle-float,
+.idle-bob,
+.idle-sway,
+.idle-breathe,
+.idle-spin,
+.idle-spin-rev,
+.idle-wiggle {
+  animation-play-state: paused;
+}
+[data-inview="true"] .idle-float { animation: idle-float 5s ease-in-out infinite; }
+[data-inview="true"] .idle-bob { animation: idle-bob 2.4s ease-in-out infinite; }
+[data-inview="true"] .idle-sway { animation: idle-sway 3.2s ease-in-out infinite; }
+[data-inview="true"] .idle-breathe { animation: idle-breathe 3.6s ease-in-out infinite; }
+[data-inview="true"] .idle-wiggle { animation: idle-wiggle 4s ease-in-out infinite; }
+[data-inview="true"] .idle-spin { animation: idle-spin 12s linear infinite; }
+[data-inview="true"] .idle-spin-rev { animation: idle-spin 12s linear infinite reverse; }
+.idle-sway,
+.idle-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.idle-d1 { animation-delay: -0.8s !important; }
+.idle-d2 { animation-delay: -1.6s !important; }
+.idle-d3 { animation-delay: -2.4s !important; }
+.idle-d4 { animation-delay: -3.2s !important; }
+
+@keyframes idle-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, -12px, 0) rotate(3deg); }
+}
+@keyframes idle-bob {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-8px) scale(0.97, 1.03); }
+  90% { transform: translateY(0) scale(1.04, 0.96); }
+}
+@keyframes idle-sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes idle-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.03); }
+}
+@keyframes idle-wiggle {
+  0%, 100% { transform: rotate(var(--rot, 0deg)); }
+  50% { transform: rotate(calc(var(--rot, 0deg) + 2.5deg)); }
+}
+@keyframes idle-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* jelly wobble on hover (desktop) or tap (global handler adds .is-jelly) */
+@keyframes jelly {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.05, 0.95); }
+  45% { transform: scale(0.96, 1.04); }
+  65% { transform: scale(1.02, 0.98); }
+  85% { transform: scale(0.995, 1.005); }
+  100% { transform: scale(1, 1); }
+}
+[data-jelly].is-jelly {
+  animation: jelly 0.65s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-jelly]:hover {
+    animation: jelly 0.65s ease-out;
+  }
+}
+
+/* envelope flap */
+.env-flap {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform 0.5s var(--spring);
+}
+.env-root:hover .env-flap,
+.env-root[data-open="true"] .env-flap,
+[data-open="true"] .env-flap {
+  transform: scaleY(-1);
+}
+
+/* format screens */
+.pattern-waves {
+  background-color: var(--pink);
+  background-image: radial-gradient(circle at 50% 120%, transparent 38%, rgba(255, 255, 255, 0.55) 39%, rgba(255, 255, 255, 0.55) 47%, transparent 48%);
+  background-size: 48px 28px;
+}
+.pattern-dots {
+  background-color: var(--butter);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 7px, transparent 8px);
+  background-size: 30px 30px;
+}
+.pattern-stripes {
+  background-color: var(--sky);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.6) 0 12px, transparent 12px 26px);
+  background-size: 74px 74px;
+}
+[data-inview="true"] .pattern-move { animation: pattern-move 3s linear infinite; }
+[data-inview="true"] [data-playing="true"] .pattern-move { animation-duration: 0.9s; }
+@keyframes pattern-move {
+  to { background-position: 48px 0, 0 0; }
+}
+[data-inview="true"] .pattern-dots.pattern-move { animation-name: pattern-dots; }
+@keyframes pattern-dots { to { background-position: 30px 30px; } }
+[data-inview="true"] .pattern-stripes.pattern-move { animation-name: pattern-stripes; }
+@keyframes pattern-stripes { to { background-position: 74px 0; } }
+
+/* preloader: hidden instantly when already seen this session */
+html[data-intro="skip"] #preloader {
+  display: none;
+}
+
+/* reduced motion: static clay */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-tier="low"] [data-inview="true"] .idle-float,
+html[data-tier="low"] [data-inview="true"] .idle-bob,
+html[data-tier="low"] [data-inview="true"] .idle-sway,
+html[data-tier="low"] [data-inview="true"] .idle-breathe,
+html[data-tier="low"] [data-inview="true"] .idle-wiggle,
+html[data-tier="low"] [data-inview="true"] .idle-spin,
+html[data-tier="low"] [data-inview="true"] .idle-spin-rev {
+  animation: none;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pb-dock {
+  padding-bottom: calc(var(--dock-h) + var(--safe-b) + 24px);
+}
+@media (min-width: 1024px) {
+  .pb-dock {
+    padding-bottom: 40px;
+  }
+}
+
+.env-holder:hover .env-flap,
+.env-holder[data-open="true"] .env-flap {
+  transform: scaleY(-1);
+}
+
+/* skills orbit: the skill in front gets a butter label */
+[data-front="true"] [data-orb-label] {
+  --c: var(--butter);
+}
