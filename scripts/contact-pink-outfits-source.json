@@ -1,0 +1,15 @@
+{
+  "mode": "Built-in image_gen edits",
+  "assets": [
+    {
+      "key": "phone-pink",
+      "source": "D:\\Priya_Portfolio\\public\\contact\\phone.2c7553a7c8.webp",
+      "prompt": "Use case: precise-object-edit. Edit this exact transparent 3D female character cutout. Change ONLY the lavender/purple hoodie clothing to a beautiful soft rose pink (pastel blush pink, approximately #F3A8C3). Recolor the entire hoodie, hood, sleeves, cuffs, stitching and drawstrings consistently, with natural pink highlights and slightly deeper rose shaded folds. Preserve the exact character identity, face, skin tone, eyes, facial expression, hairstyle, brown hair color, purple hair scrunchie, jewelry, hand positions, anatomy, pose, framing, proportions and studio lighting. If a phone is visible, keep the phone its original lavender color. Do not redesign or add anything. Preserve the transparent alpha background and the premium 3D clay material. No background, no text, no watermark. This must be the same image with only the hoodie recolored pink."
+    },
+    {
+      "key": "welcome-pink",
+      "source": "D:\\Priya_Portfolio\\public\\contact\\welcome.f2c715d333.webp",
+      "prompt": "Use case: precise-object-edit. Edit this exact transparent 3D female character cutout. Change ONLY the lavender/purple hoodie clothing to a beautiful soft rose pink (pastel blush pink, approximately #F3A8C3). Recolor the entire hoodie, hood, sleeves, cuffs, stitching and drawstrings consistently, with natural pink highlights and slightly deeper rose shaded folds. Preserve the exact character identity, face, skin tone, eyes, facial expression, hairstyle, brown hair color, purple hair scrunchie, jewelry, hand positions, anatomy, pose, framing, proportions and studio lighting. If a phone is visible, keep the phone its original lavender color. Do not redesign or add anything. Preserve the transparent alpha background and the premium 3D clay material. No background, no text, no watermark. This must be the same image with only the hoodie recolored pink."
+    }
+  ]
+}

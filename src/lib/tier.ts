@@ -14,11 +14,11 @@ function compute(): Quality {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const desktop = window.matchMedia("(min-width: 1024px)").matches;
-  const nav = navigator as Navigator & { deviceMemory?: number };
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   const cores = nav.hardwareConcurrency ?? 8;
   const mem = nav.deviceMemory ?? 8;
   let tier: Tier = finePointer && desktop ? "high" : "medium";
-  if (reduced || cores <= 4 || mem <= 4) tier = "low";
+  if (reduced || cores <= 4 || mem <= 4 || nav.connection?.saveData) tier = "low";
   if (forcedCap && rank[forcedCap] < rank[tier]) tier = forcedCap;
   return { tier, reduced, finePointer, desktop, ready: true };
 }
@@ -38,22 +38,24 @@ function apply(): void {
   qualityStore.set(next);
 }
 
-let started = false;
+let consumers = 0;
+let stopMedia: (() => void) | null = null;
 export function startQuality(): () => void {
-  if (started) return () => undefined;
-  started = true;
-  apply();
-  const mqs = ["(prefers-reduced-motion: reduce)", "(pointer: fine)", "(min-width: 1024px)"].map((q) =>
-    window.matchMedia(q),
-  );
-  mqs.forEach((m) => m.addEventListener("change", apply));
+  if (++consumers === 1) {
+    apply();
+    const mqs = ["(prefers-reduced-motion: reduce)", "(pointer: fine)", "(min-width: 1024px)"].map(q => window.matchMedia(q));
+    mqs.forEach(m => m.addEventListener("change", apply));
+    stopMedia = () => mqs.forEach(m => m.removeEventListener("change", apply));
+  }
+  let stopped = false;
   return () => {
-    started = false;
-    mqs.forEach((m) => m.removeEventListener("change", apply));
+    if (stopped) return;
+    stopped = true;
+    if (--consumers === 0) { stopMedia?.(); stopMedia = null; }
   };
 }
 
-/** Called by the FPS sampler when frames stay slow. */
+/** Silently reduce decorative work when the frame-budget check stays slow. */
 export function downgrade(): void {
   const t = qualityStore.get().tier;
   if (t === "low") return;

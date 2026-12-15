@@ -100,12 +100,16 @@ export function watchSections(): () => void {
 /** Marks [data-idle-root] elements with data-inview so CSS idle loops only run on-screen. */
 export function watchIdleRoots(): () => void {
   const els = Array.from(document.querySelectorAll<HTMLElement>("[data-idle-root]"));
+  const visible = new Set<Element>();
+  const apply = () => els.forEach(el => { el.dataset.inview = !document.hidden && visible.has(el) ? "true" : "false"; });
   const io = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) (e.target as HTMLElement).dataset.inview = e.isIntersecting ? "true" : "false";
+      for (const e of entries) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); }
+      apply();
     },
     { rootMargin: "80px 0px" },
   );
   els.forEach((el) => io.observe(el));
-  return () => io.disconnect();
+  document.addEventListener("visibilitychange", apply);
+  return () => { io.disconnect(); document.removeEventListener("visibilitychange", apply); };
 }

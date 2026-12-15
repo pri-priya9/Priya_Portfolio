@@ -1,0 +1,116 @@
+﻿.reference-hero {
+  position: relative; isolation: isolate; width: 100%; min-width: 0; aspect-ratio: 1;
+  min-height: 340px; perspective: 1000px; color: #2b1d25;
+  --scene-x: 0; --scene-y: 0;
+}
+.reference-ambience {
+  position: absolute; inset: 12% -1% 1%; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at 55% 37%, #ffdfe980, #ecd9f65c 45%, #ffe3c740 66%, transparent 75%);
+}
+.reference-character-track {
+  position: absolute; width: 86%; left: 7%; bottom: 0; z-index: 10;
+  transform: translate3d(calc(var(--scene-x) * 4px), calc(var(--scene-y) * 3px), 0) rotateY(calc(var(--scene-x) * 1.4deg));
+  transition: transform .8s cubic-bezier(.2,.65,.3,1); pointer-events: none;
+}
+.reference-character-float { position: relative; animation: reference-character-breathe 5.2s ease-in-out infinite paused; transform-origin: 50% 92%; }
+.reference-character-image { display: block; width: 100%; height: auto; }
+.reference-orbits { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 3px #dda6f56b); }
+.reference-orbits-front { z-index: 12; opacity: .85; }
+.reference-orbit-spark { animation: reference-orbit-flow 6.5s linear infinite paused; animation-delay: var(--trail-delay); }
+.reference-decor { position: absolute; inset: 0; z-index: 16; pointer-events: none; transform: translate3d(calc(var(--scene-x) * -3px), calc(var(--scene-y) * -2px), 0); transition: transform .9s ease-out; }
+.reference-object { position: absolute; display: block; transform: translate(-50%, -50%); animation: reference-object-float 4.2s ease-in-out infinite paused; }
+.reference-object > :is(svg,span) { width: 100%; height: auto; display: block; }
+.reference-bulb { left: 63%; top: 4.5%; width: 8%; animation-delay: -2.1s; }
+.reference-heart { left: 70%; top: 32%; width: 5.7%; animation-delay: -1.3s; }
+.reference-star-one { left: 28%; top: 63%; width: 4.8%; animation-delay: -3.1s; }
+.reference-star-two { left: 96%; top: 27%; width: 4%; animation-delay: -.4s; }
+.reference-star-three { left: 78%; top: 76%; width: 3.8%; animation-delay: -2.7s; }
+.reference-rocket { left: 93%; top: 9%; width: 11%; animation-duration: 5s; animation-delay: -1.7s; filter: drop-shadow(2px 6px 4px #b27c7b16); }
+.reference-laptop { left: 28%; top: 26%; width: 16%; animation-duration: 4.6s; animation-delay: -3.3s; }
+.reference-orb { position: absolute; width: 2.8%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, #d4a0ef 38%, #a675e7 80%); box-shadow: 1px 4px 5px #a97bb629; }
+.reference-orb-one { left: 4%; top: 28%; }
+.reference-orb-two { left: 1%; top: 90%; width: 3.7%; }
+.reference-orb-three { right: 1%; top: 91%; width: 3.1%; }
+.reference-skills { position: absolute; inset: 0; z-index: 25; pointer-events: none; }
+.reference-badge-anchor { position: absolute; left: var(--badge-x); top: var(--badge-y); transform: translate(-50%, -50%) rotate(var(--badge-turn)); pointer-events: auto; }
+.reference-badge {
+  display: block; width: var(--badge-width); min-height: 52px; padding: 10px 12px;
+  border: 1.5px solid #fff7f2; border-radius: 23px; color: #211426;
+  background: linear-gradient(145deg, #fff7f9, #dfc4f7);
+  box-shadow: inset 2px 4px 6px #fffd, inset -2px -3px 7px #b480b329, 2px 9px 13px #b385912a;
+  font-family: var(--font-display); font-size: 16px; font-weight: 650; line-height: 1.12; text-align: left;
+  cursor: pointer; transition: box-shadow .25s, scale .25s;
+  animation: reference-badge-float var(--float-duration) ease-in-out infinite paused; animation-delay: var(--float-delay);
+}
+.reference-badge-content { display: flex; align-items: center; justify-content: center; gap: 8px; animation: reference-content-appear .3s ease-out; }
+.reference-badge-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 32px; height: 32px; color: #6d3bc4; }
+.reference-badge-icon > svg { width: 31px; height: 31px; }
+.reference-badge-label { min-width: 0; }
+.reference-badge-react { color: #0065e6; }
+.reference-badge-react .reference-badge { color: #0065e6; }
+.reference-badge-entrepreneurship .reference-badge { font-size: 14px; }
+.reference-tone-sky { background: linear-gradient(145deg,#fbfdff 10%,#d7e9ff 70%,#b5cafd); }
+.reference-tone-purple { background: linear-gradient(145deg,#ead2ff,#cf8cf1); }
+.reference-tone-butter { background: linear-gradient(145deg,#fffdf2,#fff0be); }
+.reference-tone-lavender { background: linear-gradient(145deg,#fcf3ff,#e1bbf5); }
+.reference-tone-pink { background: linear-gradient(145deg,#fff2f6,#ffb9d2); }
+.reference-tone-mint { background: linear-gradient(145deg,#f3fff5,#b2e4c6); }
+.reference-tone-cream { background: linear-gradient(145deg,#fffef9,#ffe9de); }
+.reference-tone-pearl { background: linear-gradient(145deg,#fffdfb,#f0d9f7); }
+.reference-tone-orchid { background: linear-gradient(145deg,#f5d5ff,#d881ef); }
+.reference-badge:hover, .reference-badge:focus-visible { scale: 1.06; box-shadow: inset 2px 4px 6px #fffd, 2px 12px 19px #a87cb240, 0 0 0 3px #fff8; }
+.reference-badge:focus-visible { outline: 2px solid #8050ba; outline-offset: 4px; }
+.reference-badge[data-selected="true"] { box-shadow: inset 2px 4px 6px #fffd, 2px 9px 18px #b3859140; }
+.reference-badge-anchor:hover { z-index: 40; }
+.reference-badge-anchor:focus-within { z-index: 40; }
+.reference-tech-logo { display: block; width: 32px; height: 32px; }
+.reference-tech-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.reference-tech-javascript, .reference-tech-typescript { border-radius: 4px; overflow: hidden; }
+.reference-editraa-icon { display: flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 9px; background: linear-gradient(145deg,#cba7ff,#874ee0); color: white; font-size: 23px; font-weight: 700; transform: rotate(-7deg); box-shadow: inset 1px 2px 3px #f8e8ff, 0 4px 5px #ad77c733; }
+.reference-fixo-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg,#bf6ee8,#a24bd2); box-shadow: inset 2px 2px 3px #f1c1ff; }
+.reference-fixo-icon svg { width: 26px; height: 26px; filter: brightness(0) invert(1); }
+.reference-palette-icon, .reference-video-icon, .reference-growth-icon { font-size: 30px; line-height: 1; filter: drop-shadow(1px 3px 1px #96738a1c); }
+.reference-skill-tooltip {
+  display: block; position: absolute; top: calc(100% + 12px); left: 0; z-index: 50; width: 190px; padding: 11px 13px;
+  border: 1px solid #fff; border-radius: 15px; background: #fffbf4; color: #634937; font-size: 14px; line-height: 1.4;
+  box-shadow: 0 8px 20px #86624420; opacity: 0; visibility: hidden; transform: translateY(-4px) rotate(calc(var(--badge-turn) * -1)); transition: opacity .2s, transform .2s, visibility .2s; pointer-events: none;
+}
+:is(.reference-badge-python,.reference-badge-javascript,.reference-badge-entrepreneurship,.reference-badge-fixo,.reference-badge-management) .reference-skill-tooltip { left: auto; right: 0; }
+.reference-badge-anchor:is(:hover,:focus-within) .reference-skill-tooltip { opacity: 1; visibility: visible; transform: translateY(0) rotate(calc(var(--badge-turn) * -1)); }
+.reference-hero[data-running="true"] :is(.reference-character-float,.reference-orbit-spark,.reference-object,.reference-badge) { animation-play-state: running; }
+.reference-badge-anchor:is(:hover,:focus-within) .reference-badge { animation-play-state: paused; }
+@keyframes reference-character-breathe { 0%,100% { transform: translateY(1px) scale(1); } 50% { transform: translateY(-2px) scale(1.006); } }
+@keyframes reference-object-float { 0%,100% { transform: translate(-50%,-50%) translateY(3px) rotate(-3deg); } 50% { transform: translate(-50%,-50%) translateY(-4px) rotate(3deg); } }
+@keyframes reference-badge-float { 0%,100% { transform: translateY(3px) rotate(-1deg); } 50% { transform: translateY(-4px) rotate(1deg); } }
+@keyframes reference-orbit-flow { to { stroke-dashoffset: -805; } }
+@keyframes reference-content-appear { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1100px) and (min-width: 1024px) {
+  .reference-badge { width: calc(var(--badge-width) * .82); padding: 8px; font-size: 13px; min-height: 46px; }
+  .reference-badge-entrepreneurship .reference-badge { font-size: 11px; }
+  .reference-badge-content { gap: 6px; }
+  .reference-badge-icon { width: 26px; height: 26px; }
+  .reference-tech-logo, .reference-badge-icon > svg { width: 26px; height: 26px; }
+}
+@media (max-width: 600px) {
+  .reference-hero { aspect-ratio: 1 / 1.08; min-height: 340px; }
+  .reference-badge { width: calc(var(--badge-width) * .72); min-height: 44px; padding: 6px 7px; border-radius: 17px; font-size: 11.5px; }
+  .reference-badge-entrepreneurship .reference-badge { font-size: 10.5px; }
+  .reference-badge-content { gap: 5px; }
+  .reference-badge-icon { width: 23px; height: 25px; }
+  .reference-tech-logo, .reference-badge-icon > svg { width: 24px; height: 24px; }
+  .reference-palette-icon, .reference-video-icon, .reference-growth-icon { font-size: 23px; }
+  .reference-editraa-icon { width: 24px; height: 25px; border-radius: 7px; font-size: 19px; }
+  .reference-fixo-icon { width: 25px; height: 25px; border-radius: 7px; }
+  .reference-fixo-icon svg { width: 21px; height: 21px; }
+  .reference-character-track { width: 91%; left: 4.5%; bottom: 0; }
+  .reference-badge-design, .reference-badge-video { left: 14%; }
+  .reference-badge-python { left: 85%; }
+  .reference-badge-entrepreneurship, .reference-badge-management { left: 82%; }
+  .reference-badge-fixo { left: 89%; }
+  .reference-skill-tooltip { width: 170px; font-size: 13px; }
+  .reference-rocket { left: 92%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-hero :is(.reference-character-float,.reference-orbit-spark,.reference-object,.reference-badge,.reference-badge-content) { animation: none !important; }
+  .reference-character-track, .reference-decor { transform: none; transition: none; }
+}

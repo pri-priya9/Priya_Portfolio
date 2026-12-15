@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { pointer } from "@/lib/pointer";
 import { qualityStore } from "@/lib/tier";
+import { useQualityTier } from "@/hooks/useQuality";
 import { spawnCrumbs } from "@/lib/crumbs";
 import { play } from "@/lib/sound";
 import { ClayIcon } from "@/components/clay/icons";
@@ -60,7 +61,7 @@ function Defs({ id }: { id: string }) {
 }
 
 /** Head in local coordinates (0,0 = face centre). */
-function Head({ id, x, y }: { id: string; x: number; y: number }) {
+function Head({ id, x, y, assistant = false }: { id: string; x: number; y: number; assistant?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <g data-m="head">
@@ -91,6 +92,12 @@ function Head({ id, x, y }: { id: string; x: number; y: number }) {
         <rect x="44" y="-14" width="20" height="34" rx="10" fill={`url(#${id}lav)`} />
         <ellipse cx="-57" cy="-6" rx="3.5" ry="6" fill="#fff" opacity=".55" />
         <ellipse cx="51" cy="-6" rx="3.5" ry="6" fill="#fff" opacity=".55" />
+        {assistant && <g>
+          <path d="M56 12v12q0 13-22 13" stroke="#7756b4" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <path d="M56 11v12" stroke="#e8dbff" strokeWidth="2" strokeLinecap="round" />
+          <rect x="21" y="31" width="17" height="11" rx="5.5" fill="#68469f" />
+          <path d="M25 34h8" stroke="#dcc4ff" strokeWidth="2" strokeLinecap="round" />
+        </g>}
       </g>
     </g>
   );
@@ -157,7 +164,7 @@ function Standing({ id, pose }: { id: string; pose: MascotPose }) {
   );
 }
 
-function Typing({ id, wave = false }: { id: string; wave?: boolean }) {
+function Typing({ id, wave = false, assistant = false }: { id: string; wave?: boolean; assistant?: boolean }) {
   return (
     <>
       <g data-m="body">
@@ -182,7 +189,7 @@ function Typing({ id, wave = false }: { id: string; wave?: boolean }) {
           <Hand id={id} x={192} y={236} r={10} />
         </g>
       </g>
-      <Head id={id} x={170} y={92} />
+      <Head id={id} x={170} y={92} assistant={assistant} />
       <rect x="118" y="166" width="104" height="74" rx="14" fill={`url(#${id}lav)`} />
       <path d="M170 212c-6-4-9-7-9-10a4.5 4.5 0 0 1 9-1.5 4.5 4.5 0 0 1 9 1.5c0 3-3 6-9 10z" fill={PINK} />
       <ellipse cx="136" cy="176" rx="8" ry="3" fill="#fff" opacity=".6" />
@@ -207,6 +214,7 @@ export function Mascot({
   interactive = true,
   headOnly = false,
   viewBox,
+  assistant = false,
 }: {
   pose: MascotPose;
   className?: string;
@@ -214,16 +222,18 @@ export function Mascot({
   headOnly?: boolean;
   /** Custom SVG viewBox crop (overrides headOnly). */
   viewBox?: string;
+  /** Adds a headset microphone for the portfolio's voice companion. */
+  assistant?: boolean;
 }) {
   const raw = useId();
   const id = raw.replace(/[^a-zA-Z0-9]/g, "") + "m";
   const seated = pose === "typing" || pose === "laptopWave";
   const root = useRef<SVGSVGElement>(null);
+  const q = useQualityTier();
 
   useEffect(() => {
     const svg = root.current;
-    if (!svg) return;
-    const q = qualityStore.get();
+    if (!svg || !q.ready) return;
     const pupils = svg.querySelector<SVGGElement>('[data-m="pupils"]');
     const eyes = svg.querySelector<SVGGElement>('[data-m="eyes"]');
     const head = svg.querySelector<SVGGElement>('[data-m="head"]');
@@ -248,12 +258,15 @@ export function Mascot({
 
       let visible = false;
       let blinkT = 0;
+      let frame = 0;
       const blink = () => {
-        if (eyes && visible) gsap.to(eyes, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1 });
+        if (!visible || document.hidden) return;
+        if (eyes) gsap.to(eyes, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1 });
         blinkT = window.setTimeout(blink, 1800 + Math.random() * 3200);
       };
       const tick = () => {
-        if (!pupils || !visible) return;
+        frame = 0;
+        if (!pupils || !visible || document.hidden) return;
         const r = svg.getBoundingClientRect();
         const vb = svg.viewBox.baseVal;
         const ex = r.left + (r.width * ((seated ? 170 : 120) - vb.x)) / vb.width;
@@ -265,26 +278,33 @@ export function Mascot({
         gsap.set(pupils, { x: (dx / d) * 5 * k, y: (dy / d) * 4 * k });
         if (head) gsap.set(head, { x: (dx / d) * 2.2 * k });
       };
-      const io = new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        if (visible) {
+      const scheduleGaze = () => { if (visible && q.finePointer && q.tier === "high" && !frame) frame = requestAnimationFrame(tick); };
+      const sync = () => {
+        window.clearTimeout(blinkT);
+        if (visible && !document.hidden) {
           idle.play();
-          gsap.ticker.add(tick);
+          blinkT = window.setTimeout(blink, 1500);
         } else {
           idle.pause();
-          gsap.ticker.remove(tick);
+          cancelAnimationFrame(frame); frame = 0;
         }
-      });
+      };
+      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); });
       io.observe(svg);
-      blinkT = window.setTimeout(blink, 1500);
+      window.addEventListener("pointermove", scheduleGaze, { passive: true });
+      window.addEventListener("scroll", scheduleGaze, { passive: true });
+      document.addEventListener("visibilitychange", sync);
       return () => {
         io.disconnect();
         window.clearTimeout(blinkT);
-        gsap.ticker.remove(tick);
+        cancelAnimationFrame(frame);
+        window.removeEventListener("pointermove", scheduleGaze);
+        window.removeEventListener("scroll", scheduleGaze);
+        document.removeEventListener("visibilitychange", sync);
       };
     }, svg);
     return () => ctx.revert();
-  }, [pose, seated]);
+  }, [pose, seated, q.ready, q.reduced, q.tier, q.finePointer]);
 
   const poke = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!interactive) return;
@@ -312,7 +332,7 @@ export function Mascot({
       data-cursor={interactive ? "star" : undefined}
     >
       <Defs id={id} />
-      <g data-m="root">{typing ? <Typing id={id} wave={pose === "laptopWave"} /> : <Standing id={id} pose={pose} />}</g>
+      <g data-m="root">{typing ? <Typing id={id} wave={pose === "laptopWave"} assistant={assistant} /> : <Standing id={id} pose={pose} />}</g>
     </svg>
   );
 }

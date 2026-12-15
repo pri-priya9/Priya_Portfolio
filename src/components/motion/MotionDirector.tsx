@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 import { useQualityTier } from "@/hooks/useQuality";
@@ -7,7 +7,7 @@ import { startQuality, downgrade, qualityStore } from "@/lib/tier";
 import { startPointer } from "@/lib/pointer";
 import { watchIdleRoots, watchSections } from "@/lib/sections";
 import { bus } from "@/lib/bus";
-import { initSound, play } from "@/lib/sound";
+import { play } from "@/lib/sound";
 import { spawnCrumbs } from "@/lib/crumbs";
 import { goTo, setLenis } from "@/lib/scroll";
 
@@ -19,7 +19,6 @@ export function MotionDirector() {
   useEffect(() => {
     const stopQ = startQuality();
     const stopP = startPointer();
-    initSound();
     const stopS = watchSections();
     const stopI = watchIdleRoots();
     const offSection = bus.on("section:change", () => play("boing"));
@@ -105,6 +104,7 @@ export function MotionDirector() {
               }),
           });
         });
+        if (q.tier !== "high") return;
         document.querySelectorAll<HTMLElement>("[data-split]").forEach((h) => {
           const split = SplitText.create(h, { type: "words", wordsClass: "inline-block" });
           splits.push(split);
@@ -130,43 +130,36 @@ export function MotionDirector() {
     };
   }, [q.ready, q.reduced, q.tier]);
 
-  return <FpsSampler />;
+  return <AdaptiveMotion />;
 }
 
-/** Samples FPS; downgrades the quality tier if it stays under 40. Shows a meter in development. */
-function FpsSampler() {
-  const [fps, setFps] = useState(0);
-  const dev = process.env.NODE_ENV === "development";
+/** Short, infrequent frame-budget checks. No counter, React updates or permanent sampling loop. */
+function AdaptiveMotion() {
+  const q = useQualityTier();
   useEffect(() => {
-    let frames = 0;
-    let last = performance.now();
+    if (!q.ready || q.reduced || q.tier === "low") return;
     let slow = 0;
     let raf = 0;
-    const started = last;
-    const loop = (now: number) => {
-      frames++;
-      if (now - last >= 1000) {
-        const f = Math.round((frames * 1000) / (now - last));
-        frames = 0;
-        last = now;
-        if (dev) setFps(f);
-        if (document.visibilityState === "visible" && now - started > 4000) {
-          slow = f < 40 ? slow + 1 : 0;
-          if (slow >= 3) {
-            downgrade();
-            slow = -5;
-          }
-        }
-      }
+    let timer = 0;
+    const sample = () => {
+      if (document.hidden) return;
+      let frames = 0;
+      let first = 0;
+      const loop = (now: number) => {
+        if (!first) first = now;
+        frames++;
+        const elapsed = now - first;
+        if (elapsed < 1200) { raf = requestAnimationFrame(loop); return; }
+        slow = ((frames - 1) * 1000 / elapsed) < 40 ? slow + 1 : 0;
+        if (slow >= 2) { downgrade(); return; }
+        timer = window.setTimeout(sample, slow ? 1500 : 15000);
+      };
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [dev]);
-  if (!dev) return null;
-  return (
-    <div className="clay clay--pill tone-white pointer-events-none fixed right-6 top-20 z-[130] px-3 py-1 font-display text-xs font-bold" aria-hidden="true">
-      {fps} fps
-    </div>
-  );
+    const visibility = () => { cancelAnimationFrame(raf); clearTimeout(timer); if (!document.hidden) timer = window.setTimeout(sample, 4000); };
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+    return () => { cancelAnimationFrame(raf); clearTimeout(timer); document.removeEventListener("visibilitychange", visibility); };
+  }, [q.ready, q.reduced, q.tier]);
+  return null;
 }

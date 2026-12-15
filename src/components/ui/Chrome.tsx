@@ -1,15 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { gsap } from "@/lib/gsap";
 import { site, type IconName } from "@/content/site";
 import { useStore } from "@/hooks/useStore";
 import { useQualityTier } from "@/hooks/useQuality";
 import { activeNav } from "@/lib/sections";
-import { soundOn, setSound } from "@/lib/sound";
 import { toastStore } from "@/lib/toast";
-import { ClayIcon } from "@/components/clay/icons";
 import { cn } from "@/lib/cn";
+import { NavSymbol } from "@/components/ui/NavSymbol";
+import "./navigation.css";
 
 const spring = { type: "spring", stiffness: 260, damping: 18 } as const;
 
@@ -25,83 +24,40 @@ export function LogoBlob({ className }: { className?: string }) {
   );
 }
 
-export function SoundToggle({ className }: { className?: string }) {
-  const on = useStore(soundOn, false);
-  return (
-    <button
-      type="button"
-      onClick={() => setSound(!on)}
-      aria-pressed={on}
-      aria-label={on ? "Turn sound off" : "Turn sound on"}
-      className={cn("clay clay--button flex h-12 w-12 items-center justify-center", on ? "tone-mint" : "tone-white", className)}
-    >
-      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-        <path d="M6 12h5l7-6v20l-7-6H6a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" fill="#F28B6B" stroke="#F28B6B" strokeWidth="2" strokeLinejoin="round" />
-        {on ? (
-          <path d="M22 11q3 5 0 10M25 8q5 8 0 16" stroke="#4A3426" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-        ) : (
-          <path d="M22 12l6 8M28 12l-6 8" stroke="#4A3426" strokeWidth="2.6" strokeLinecap="round" />
-        )}
-      </svg>
-    </button>
-  );
-}
-
-/** Desktop: floating clay pill navigation that squashes while scrolling. */
+/** Reference-led glass/clay capsule with section icons and a shared orange active pill. */
 export function Navbar() {
+  const q = useQualityTier();
   const current = useStore(activeNav, "home");
-  const bar = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = bar.current;
-    if (!el) return;
-    let t = 0;
-    let squashed = false;
-    const onScroll = () => {
-      if (!squashed) {
-        squashed = true;
-        gsap.to(el, { scaleY: 0.92, scaleX: 1.02, duration: 0.18, ease: "power2.out" });
-      }
-      window.clearTimeout(t);
-      t = window.setTimeout(() => {
-        squashed = false;
-        gsap.to(el, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" });
-      }, 140);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.clearTimeout(t);
-    };
-  }, []);
+  const still = q.reduced || q.tier === "low";
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden px-3 pt-3 lg:block">
-      <nav
-        ref={bar}
-        aria-label="Main"
-        className="clay clay--pill tone-white pointer-events-auto flex w-full origin-top items-center justify-between gap-4 py-2 pl-2 pr-8 xl:pr-10"
-      >
-        <LogoBlob className="h-11 w-12 shrink-0" />
-        <ul className="flex flex-1 items-center justify-center gap-0.5 xl:gap-2">
-          {site.nav.map((n) => (
-            <li key={n.id}>
-              <a
-                href={`#${n.id}`}
-                aria-current={current === n.id ? "true" : undefined}
-                className={cn(
-                  "relative block whitespace-nowrap rounded-full px-3 py-2 font-display text-[15px] font-semibold transition-transform duration-300 [transition-timing-function:var(--spring)] hover:-translate-y-0.5 xl:px-4 xl:text-base",
-                  current === n.id && "clay clay--pill tone-peach",
-                )}
-              >
-                {n.label}
+    <header className="portfolio-nav-header">
+      <nav aria-label="Main" className="portfolio-navbar">
+        <ul className="portfolio-nav-list">
+          {site.nav.map(item => (
+            <li key={item.id}>
+              <a href={`#${item.id}`} aria-current={current === item.id ? "location" : undefined} className="portfolio-nav-link" data-button-pop="off">
+                {current === item.id && <motion.span
+                  layoutId={still ? undefined : "portfolio-main-navigation-active"}
+                  className="portfolio-nav-active"
+                  aria-hidden="true"
+                  initial={false}
+                  transition={still ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+                />}
+                <span className="portfolio-nav-icon"><NavSymbol section={item.id} /></span>
+                <span className="portfolio-nav-label">{item.label}</span>
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex shrink-0 items-center gap-2">
-          <SoundToggle className="h-11 w-11" />
-          <a href="#contact" className="clay clay--button tone-coral whitespace-nowrap px-5 py-2.5 font-display font-bold">
-            Get in touch
-          </a>
+        <div className="portfolio-nav-ornaments" aria-hidden="true">
+          <svg className="portfolio-nav-star" viewBox="0 0 32 32" fill="none">
+            <defs><linearGradient id="portfolio-nav-gold" x2="1" y2="1"><stop stopColor="#fff8b5" /><stop offset=".45" stopColor="#ffe16b" /><stop offset="1" stopColor="#f3b934" /></linearGradient></defs>
+            <path d="m16 2 4.1 8.4 9.3 1.4-6.7 6.5 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.7-6.5 9.3-1.4Z" fill="url(#portfolio-nav-gold)" stroke="#fff5b4" strokeWidth="1.3" strokeLinejoin="round" />
+            <path d="m15 6-3 6-6 1" stroke="#fffcd9" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+          <span className="portfolio-nav-bead portfolio-nav-bead-top" />
+          <span className="portfolio-nav-bead portfolio-nav-bead-bottom" />
+          <span className="portfolio-nav-bead portfolio-nav-bead-purple" />
         </div>
       </nav>
     </header>
@@ -124,11 +80,11 @@ function DockItem({ it, active, reduced }: { it: (typeof dockItems)[number]; act
       className="flex h-12 min-w-11 flex-1 flex-col items-center justify-center"
     >
       <motion.span
-        className={cn("flex h-11 w-11 items-center justify-center rounded-full", active && "clay clay--pill tone-peach")}
+        className={cn("flex h-11 w-11 items-center justify-center rounded-full", active && "clay clay--pill tone-peach portfolio-dock-active")}
         animate={active && !reduced ? { y: -10, rotate: [0, -10, 8, -4, 0], scale: 1.08 } : { y: 0, rotate: 0, scale: 1 }}
         transition={{ ...spring, rotate: { type: "tween", duration: 0.6, ease: "easeOut" } }}
       >
-        <ClayIcon name={it.icon} size={28} />
+        <NavSymbol section={it.id} />
       </motion.span>
     </a>
   );
@@ -176,25 +132,22 @@ export function MobileDock() {
       <div className="fixed left-4 z-50 lg:hidden" style={{ top: "calc(var(--safe-t) + 16px)" }}>
         <LogoBlob />
       </div>
-      <div className="fixed right-4 z-50 lg:hidden" style={{ top: "calc(var(--safe-t) + 16px)" }}>
-        <SoundToggle />
-      </div>
       <nav
         aria-label="Main"
         className="fixed inset-x-3 z-50 lg:hidden"
         style={{ bottom: "calc(var(--safe-b) + 10px)" }}
       >
-        <div className="clay clay--dock tone-white mx-auto flex h-[var(--dock-h)] max-w-md items-center justify-between gap-0.5 px-2">
+        <div className="portfolio-mobile-dock clay clay--dock tone-white mx-auto flex h-[var(--dock-h)] max-w-md items-center justify-between gap-0.5 px-2">
           {left.map((it) => (
             <DockItem key={it.id} it={it} active={current === it.id} reduced={q.reduced} />
           ))}
           <a
             href="#contact"
             aria-label="Say hi: contact"
-            className="clay clay--button tone-coral -mt-9 flex h-[68px] w-[68px] shrink-0 flex-col items-center justify-center rounded-full"
+            className="portfolio-dock-contact clay clay--button tone-coral -mt-9 flex h-[68px] w-[68px] shrink-0 flex-col items-center justify-center rounded-full"
           >
-            <ClayIcon name="envelope" size={34} />
-            <span className="-mt-0.5 font-display text-[11px] font-bold leading-none">Say hi</span>
+            <NavSymbol section="contact" />
+            <span className="mt-1 font-display text-[11px] font-bold leading-none">Say hi</span>
           </a>
           {right.map((it) => (
             <DockItem key={it.id} it={it} active={current === it.id} reduced={q.reduced} />
@@ -209,7 +162,7 @@ export function MobileDock() {
             className="flex h-12 min-w-11 flex-1 items-center justify-center"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-full">
-              <ClayIcon name="dots" size={28} />
+              <NavSymbol section="more" />
             </span>
           </button>
         </div>
@@ -261,7 +214,7 @@ export function MobileDock() {
                         `tone-${site.sectionTones[n.id]}`,
                       )}
                     >
-                      <ClayIcon name={n.icon} size={30} />
+                      <NavSymbol section={n.id} />
                       {n.label}
                     </a>
                   </motion.li>

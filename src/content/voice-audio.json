@@ -1,0 +1,10 @@
+{
+  "src": "/voice/priya-hindi-intro.c4d0d62236a0.mp3",
+  "bytes": 419904,
+  "language": "hi-IN",
+  "voice": "hi-IN-SwaraNeural",
+  "rate": "+35%",
+  "pitch": "-2Hz",
+  "volume": "+6%",
+  "scriptSha256": "0ba3c1bc84bf7e6a617f73d23b3af2f28e983fd503410ac911f6ebe6619fb350"
+}

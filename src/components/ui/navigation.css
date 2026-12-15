@@ -1,0 +1,50 @@
+.portfolio-nav-header { position: fixed; z-index: 50; top: 8px; inset-inline: 0; display: none; padding-inline: 24px; pointer-events: none; }
+.portfolio-navbar {
+  position: relative; width: 100%; max-width: 1060px; margin-inline: auto; padding: 8px 16px; border: 2px solid #fffdf6;
+  border-radius: 999px; pointer-events: auto; isolation: isolate;
+  background: linear-gradient(112deg,#fffdf9f2 0%,#fff0e7ed 34%,#fbe7f1ed 68%,#f2f1ffed 100%);
+  box-shadow: inset 3px 4px 8px #fff, inset -3px -4px 9px #cfc4ee4d, 0 13px 27px #d2917130, 0 3px 5px #dfbfa927;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.portfolio-navbar::before { content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: inherit; box-shadow: inset 0 3px 5px #fff, inset 1px -3px 5px #d8e7ff; pointer-events: none; }
+.portfolio-navbar::after { content: ""; position: absolute; bottom: 1px; inset-inline: 2%; height: 3px; border-radius: 100%; background: linear-gradient(90deg,#c9dcff9c,#fff5e100 30%,#fff4eb00 70%,#d5e6ffc9); pointer-events: none; }
+.portfolio-nav-list { position: relative; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.portfolio-nav-list > li { min-width: 0; }
+.portfolio-nav-link {
+  position: relative; display: flex; min-height: 54px; align-items: center; justify-content: center; gap: 10px; padding: 11px 12px;
+  border-radius: 999px; color: #3d273e; text-decoration: none; font-family: var(--font-body); font-size: 18px; font-weight: 750; line-height: 1.2; white-space: nowrap;
+  transition: color .2s, transform .25s; isolation: isolate;
+}
+.portfolio-nav-icon, .portfolio-nav-label { position: relative; z-index: 2; }
+.portfolio-nav-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; }
+.portfolio-nav-symbol { display: block; flex-shrink: 0; filter: drop-shadow(0 -1px 0 #fff8) drop-shadow(0 2px 1px #391a3d2b); }
+.portfolio-nav-link[aria-current] { color: #512818; }
+.portfolio-nav-active {
+  position: absolute; z-index: 1; inset: 0; border: 1.5px solid #ffe7c9; border-radius: inherit;
+  background: linear-gradient(150deg,#ffe0ae 0%,#ffb17e 40%,#fb956e 78%,#ffb38f 100%);
+  box-shadow: inset 3px 4px 6px #fff4d7d9, inset -2px -4px 7px #e57b4d59, 0 6px 12px #ed936c3d, 0 1px 2px #d77a4e29;
+}
+.portfolio-nav-active::after { content: ""; position: absolute; inset: 2px 4px; border-radius: inherit; border-top: 1px solid #fff4de; border-bottom: 1px solid #ffdac3; pointer-events: none; }
+.portfolio-nav-link:hover { color: #704382; transform: translateY(-1px); }
+.portfolio-nav-link[aria-current]:hover { color: #512818; }
+.portfolio-nav-link:focus-visible { outline: 3px solid #8059b4; outline-offset: 3px; box-shadow: none; }
+.portfolio-nav-ornaments { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.portfolio-nav-star { position: absolute; left: 9px; top: -5px; width: 34px; height: 34px; filter: drop-shadow(1px 4px 3px #e7b34c38); transform: rotate(-13deg); }
+.portfolio-nav-bead { position: absolute; display: block; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 30% 25%,#fff1c9,#ffac85 32%,#eb785b 85%); box-shadow: 1px 3px 4px #c98d7933; }
+.portfolio-nav-bead-top { right: 8%; top: -3px; }
+.portfolio-nav-bead-bottom { left: 24%; bottom: -10px; width: 9px; height: 9px; }
+.portfolio-nav-bead-purple { right: 4%; bottom: -7px; width: 13px; height: 13px; background: radial-gradient(circle at 30% 25%,#fae7ff,#d39af2 35%,#a86cdd 85%); }
+.portfolio-mobile-dock.clay {
+  border: 1.5px solid #fffaf3; background: linear-gradient(112deg,#fffaf2ed,#fce7e9ed 60%,#efe9fced);
+  box-shadow: inset 3px 4px 7px #fff, inset -2px -3px 7px #d2c6ed66, 0 10px 25px #d2917133;
+}
+.portfolio-mobile-dock .portfolio-nav-symbol { width: 26px; height: 26px; color: #422b42; }
+.portfolio-mobile-dock .portfolio-dock-active { background: linear-gradient(145deg,#ffe1b3,#ffa776 60%,#f49873); box-shadow: inset 2px 3px 4px #fff2d8, 0 4px 9px #e2916c3d; }
+.portfolio-mobile-dock .portfolio-dock-active .portfolio-nav-symbol, .portfolio-mobile-dock .portfolio-dock-contact .portfolio-nav-symbol { color: #512818; }
+@media (min-width: 1024px) { .portfolio-nav-header { display: block; } }
+@media (min-width: 1024px) and (max-width: 1150px) {
+  .portfolio-nav-link { gap: 8px; padding-inline: 8px; font-size: 16px; }
+  .portfolio-nav-symbol { width: 24px; height: 24px; }
+}
+html[data-tier="low"] .portfolio-navbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+@media (prefers-reduced-motion: reduce) { .portfolio-nav-link { transition: none; } .portfolio-nav-link:hover { transform: none; } }

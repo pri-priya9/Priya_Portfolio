@@ -49,9 +49,12 @@ export function ClayScrollbar() {
     const tr = trail.current;
     if (!r || !bl || !tr) return;
     let last = -1;
+    let frame = 0;
     let idleT = 0;
     const size = desktop ? BALL : MBALL;
     const tick = () => {
+      frame = 0;
+      if (document.hidden) return;
       const y = window.scrollY;
       if (y === last) return;
       last = y;
@@ -73,9 +76,18 @@ export function ClayScrollbar() {
       const inner = bl.firstElementChild as HTMLElement | null;
       if (inner) inner.style.transform = `rotate(${rot}deg)`;
     };
-    gsap.ticker.add(tick);
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(tick); };
+    const resize = () => { last = -1; schedule(); };
+    const observer = new ResizeObserver(resize);
+    observer.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", resize);
+    schedule();
     return () => {
-      gsap.ticker.remove(tick);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", resize);
       window.clearTimeout(idleT);
     };
   }, [q.ready, desktop]);

@@ -1,0 +1,23 @@
+.resume-dialog { position: fixed; inset: 0; width: 100vw; height: 100svh; max-width: none; max-height: none; margin: 0; padding: 2rem; border: 0; background: transparent; color: #fff; }
+.resume-dialog[open] { display: grid; place-items: center; }
+.resume-dialog::backdrop { background: rgb(0 0 0 / 92%); }
+.resume-panel { position: relative; width: min(100%, 1344px); height: min(85svh, 756px); overflow: hidden; border: 1px solid #354052; border-radius: 20px; background: #0f1015; box-shadow: 0 24px 80px #0006; }
+.resume-frame { display: block; width: 100%; height: 100%; border: 0; background: #0f1015; }
+.resume-close { position: absolute; top: 1.5rem; right: 1.5rem; z-index: 3; display: grid; width: 3.4rem; height: 3.4rem; place-items: center; border: 1px solid #fff1; border-radius: 50%; background: #202b3b; color: #fff; touch-action: manipulation; }
+.resume-close:hover { background: #334155; }
+.resume-close:focus-visible { outline: 3px solid #bfd6f5; outline-offset: 4px; }
+.resume-loading, .resume-load-error { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: #0f1015; }
+.resume-loading { pointer-events: none; }
+.resume-paper-skeleton { display: grid; align-content: start; gap: 1.2rem; width: min(70%, 31rem); height: 100%; padding: 2rem; background: #fff; }
+.resume-skeleton-heading { width: 70%; height: 2rem; }
+.resume-skeleton-rule { height: 0.6rem; }
+.resume-skeleton-block { height: 7rem; }
+.resume-load-error { align-content: center; gap: 1.2rem; padding: 4.5rem 1.5rem; text-align: center; }
+.resume-load-error p { font-size: 1rem; }
+.resume-load-error button { min-height: 2.75rem; padding: 0.7rem 1.25rem; border: 1px solid #64748b; border-radius: 999px; background: #202b3b; font-size: 1rem; }
+@media (max-width: 640px) {
+  .resume-dialog { padding: 1rem 0.5rem; }
+  .resume-panel { width: 100%; height: calc(100svh - 2rem); border-radius: 16px; }
+  .resume-close { top: 0.75rem; right: 0.75rem; width: 2.75rem; height: 2.75rem; }
+  .resume-paper-skeleton { width: 100%; height: min(100%, 38rem); padding: 1.5rem; }
+}

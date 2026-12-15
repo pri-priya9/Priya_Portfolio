@@ -1,10 +1,12 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import Image from "next/image";
+import { PortfolioImage } from "@/components/ui/PortfolioImage";
+import { FixoLinks } from "@/components/ui/FixoLinks";
+import { EditraaLinks } from "@/components/ui/EditraaLinks";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import { site, type ExperienceItem } from "@/content/site";
 import { Section } from "@/components/ui/Section";
-import { EditraaDetail, FixoDetail } from "@/components/sections/VentureDetails";
 import { ClayIcon } from "@/components/clay/icons";
 import { useQualityTier } from "@/hooks/useQuality";
 import { toneHex, tint } from "@/lib/color";
@@ -12,6 +14,9 @@ import { getLenis } from "@/lib/scroll";
 import { cn } from "@/lib/cn";
 
 const ex = site.experience;
+const loadingDetail = () => <div role="status" aria-label="Loading venture details" className="space-y-4 p-4"><div className="skeleton h-12 w-2/3 rounded-2xl" /><div className="skeleton h-56 rounded-3xl" /></div>;
+const FixoDetail = dynamic(() => import("@/components/sections/VentureDetails").then(module => module.FixoDetail), { loading: loadingDetail });
+const EditraaDetail = dynamic(() => import("@/components/sections/VentureDetails").then(module => module.EditraaDetail), { loading: loadingDetail });
 const chipTones = ["tone-sky", "tone-mint", "tone-butter", "tone-lavender", "tone-pink", "tone-peach"];
 
 /** Company logo: uploaded logo if provided, otherwise a clay monogram badge. */
@@ -29,7 +34,7 @@ function Logo({ it, size = 64 }: { it: ExperienceItem; size?: number }) {
       }}
     >
       {it.logo ? (
-        <Image src={it.logo} alt={`${it.name} logo`} fill unoptimized sizes={`${size}px`} className="rounded-[34%] object-contain p-2" />
+        <PortfolioImage src={it.logo} alt={`${it.name} logo`} fill sizes={`${size}px`} className="rounded-[34%] object-contain p-2" />
       ) : (
         <>
           <span className="absolute left-[16%] top-[12%] h-[20%] w-[36%] rounded-full bg-white/60" aria-hidden="true" />
@@ -146,6 +151,24 @@ function ExperienceCard({ it, onOpen, still }: { it: ExperienceItem; onOpen: () 
 
         <p className="text-cocoa-soft">{it.description}</p>
 
+        {it.detail === "fixo" && (
+          <div className="rounded-2xl bg-mint/25 p-4">
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-cocoa-soft">
+              <ClayIcon name="pin" size={18} /> {site.fixo.cities.join(" · ")}
+            </p>
+            <FixoLinks compact />
+          </div>
+        )}
+
+        {it.detail === "editraa" && (
+          <div className="rounded-2xl bg-lavender/25 p-4">
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-cocoa-soft">
+              <ClayIcon name="clapper" size={18} /> Creative video editing
+            </p>
+            <EditraaLinks compact />
+          </div>
+        )}
+
         <div>
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-cocoa-soft">{ex.labels.categories}</p>
           <Chips items={it.categories} />
@@ -240,8 +263,8 @@ function DetailModal({
         data-lenis-prevent
         data-lenis-prevent-wheel
         data-lenis-prevent-touch
-        className={cn("clay clay--card clay-scroll relative max-h-[92svh] w-full touch-pan-y overflow-y-auto overscroll-contain", it.detail ? `max-w-[1240px] tone-${it.tone}` : "max-w-[1060px] tone-white")}
-        style={{ perspective: "1200px" }}
+        className={cn("clay clay--card experience-scroll relative max-h-[92svh] w-full touch-pan-y overflow-y-auto overscroll-contain", it.detail ? `max-w-[1240px] tone-${it.tone}` : "max-w-[1060px] tone-white")}
+        style={{ perspective: "1200px", scrollbarWidth: "none", msOverflowStyle: "none" }}
         initial={still ? false : { scale: 0.7, y: 80, rotateX: 18, opacity: 0 }}
         animate={{ scale: 1, y: 0, rotateX: 0, opacity: 1 }}
         exit={still ? undefined : { scale: 0.8, y: 50, opacity: 0 }}

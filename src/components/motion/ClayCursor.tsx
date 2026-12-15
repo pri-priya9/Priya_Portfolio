@@ -5,11 +5,12 @@ import { spawnCrumbs } from "@/lib/crumbs";
 import { useQualityTier } from "@/hooks/useQuality";
 import { ClayIcon } from "@/components/clay/icons";
 
-type Mode = "default" | "heart" | "star" | "drag" | "copy" | "text" | "native";
+type Mode = "default" | "heart" | "star" | "copy" | "text" | "native";
 
 function modeFor(t: EventTarget | null): Mode {
   if (!(t instanceof Element)) return "default";
   const tagged = t.closest<HTMLElement>("[data-cursor]");
+  if (tagged?.dataset.cursor === "drag") return "default";
   if (tagged?.dataset.cursor) return tagged.dataset.cursor as Mode;
   if (t.closest("input, textarea, select, [contenteditable='true']")) return "native";
   if (t.closest("a, button, [role='button'], label, summary")) return "heart";
@@ -21,7 +22,7 @@ function modeFor(t: EventTarget | null): Mode {
 /** Gooey clay cursor follower (the native mouse pointer stays visible). Desktop only. */
 export function ClayCursor() {
   const q = useQualityTier();
-  const enabled = q.ready && q.finePointer;
+  const enabled = q.ready && q.finePointer && q.tier === "high" && !q.reduced;
   const simple = q.reduced || q.tier === "low";
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -42,6 +43,8 @@ export function ClayCursor() {
     let down = false;
     let mode: Mode = "default";
     let scale = 1;
+    let ticking = false;
+    const wake = () => { if (!ticking && !document.hidden) { ticking = true; gsap.ticker.add(tick); } };
 
     const setMode = (m: Mode) => {
       if (m === mode) return;
@@ -53,6 +56,7 @@ export function ClayCursor() {
         morph.style.opacity = morphOn ? "1" : "0";
       }
       el.style.opacity = m === "native" ? "0" : "1";
+      wake();
     };
 
     const onMove = (e: PointerEvent) => {
@@ -63,15 +67,18 @@ export function ClayCursor() {
         s.x = a.x = b.x = s.tx;
         s.y = a.y = b.y = s.ty;
       }
+      wake();
     };
     const onOver = (e: PointerEvent) => setMode(modeFor(e.target));
-    const onDown = () => (down = true);
+    const onDown = () => { down = true; wake(); };
     const onUp = (e: PointerEvent) => {
       down = false;
+      wake();
       if (e.pointerType === "mouse") spawnCrumbs(e.clientX, e.clientY, 10);
     };
-    const onLeave = () => (el.style.opacity = "0");
-    const onEnter = () => (el.style.opacity = mode === "native" ? "0" : "1");
+    const onLeave = () => { el.style.opacity = "0"; gsap.ticker.remove(tick); ticking = false; };
+    const onEnter = () => { el.style.opacity = mode === "native" ? "0" : "1"; wake(); };
+    const onVisibility = () => { if (document.hidden) onLeave(); else onEnter(); };
 
     const tick = () => {
       if (simple) {
@@ -103,12 +110,12 @@ export function ClayCursor() {
       t1?.setAttribute("transform", `translate(${a.x} ${a.y}) scale(${trailScale})`);
       t2?.setAttribute("transform", `translate(${b.x} ${b.y}) scale(${trailScale})`);
       if (morph) {
-        morph.style.left = `${s.x}px`;
-        morph.style.top = `${s.y}px`;
+        morph.style.translate = `${s.x}px ${s.y}px`;
       }
+      if (Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) + Math.abs(b.x - s.x) + Math.abs(b.y - s.y) + speed < 0.08 && Math.abs(targetScale - scale) < 0.001) { gsap.ticker.remove(tick); ticking = false; }
     };
 
-    gsap.ticker.add(tick);
+    document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerover", onOver, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
@@ -117,6 +124,7 @@ export function ClayCursor() {
     document.documentElement.addEventListener("mouseenter", onEnter);
     return () => {
       gsap.ticker.remove(tick);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerover", onOver);
       window.removeEventListener("pointerdown", onDown);
@@ -166,9 +174,6 @@ export function ClayCursor() {
         </div>
         <div data-shape="star" className="absolute inset-0 opacity-0 transition-opacity">
           <ClayIcon name="star" size={48} />
-        </div>
-        <div data-shape="drag" className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity">
-          <span className="clay clay--pill tone-butter whitespace-nowrap px-3 py-1 font-display text-sm font-bold">‹ drag ›</span>
         </div>
         <div data-shape="copy" className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity">
           <span className="clay clay--pill tone-mint whitespace-nowrap px-3 py-1 font-display text-sm font-bold">copy</span>

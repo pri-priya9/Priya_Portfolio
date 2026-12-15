@@ -1,0 +1,174 @@
+{
+  "interviewllm": [
+    {
+      "src": "/projects/interviewllm/live-interview.4ceeffd95d.webp",
+      "width": 1586,
+      "height": 992,
+      "alt": "InterviewLLM concept preview with preparation notes, a live transcript and AI assistance",
+      "caption": "Live interview workspace"
+    },
+    {
+      "src": "/projects/interviewllm/preparation.6bedd90861.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "InterviewLLM concept preview with a document library and preparation chat",
+      "caption": "Interview preparation"
+    }
+  ],
+  "fixo": [
+    {
+      "src": "/projects/fixo/home-services.0791aaca2a.webp",
+      "width": 1586,
+      "height": 992,
+      "alt": "FIXO concept preview with home-service categories and worker bids on mobile",
+      "caption": "Home services marketplace"
+    },
+    {
+      "src": "/projects/fixo/booking-workflow.0df369bd1d.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "FIXO concept preview showing service requests, bid comparison and booking confirmation",
+      "caption": "Service booking workflow"
+    },
+    {
+      "src": "/projects/fixo/operations.8520e97d74.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "FIXO concept preview with booking management and worker verification",
+      "caption": "Operations dashboard"
+    }
+  ],
+  "fixowa-bot": [
+    {
+      "src": "/projects/fixowa-bot/booking-assistant.366b0517e3.webp",
+      "width": 1585,
+      "height": 992,
+      "alt": "FixoWA-Bot concept preview linking a WhatsApp booking conversation to a lead dashboard",
+      "caption": "WhatsApp booking assistant"
+    },
+    {
+      "src": "/projects/fixowa-bot/customer-booking.af46a5d392.webp",
+      "width": 1585,
+      "height": 992,
+      "alt": "FixoWA-Bot concept preview with service selection, time slots and booking confirmation",
+      "caption": "Customer booking conversation"
+    },
+    {
+      "src": "/projects/fixowa-bot/leads-dashboard.210b9b5395.webp",
+      "width": 1586,
+      "height": 992,
+      "alt": "FixoWA-Bot concept preview with booking leads and a conversation panel",
+      "caption": "Lead management"
+    }
+  ],
+  "paperx": [
+    {
+      "src": "/projects/paperx/crypto-trading.9c8a423ffe.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "PaperX concept preview with a crypto chart, virtual balance and simulated order controls",
+      "caption": "Crypto paper trading"
+    }
+  ],
+  "sewak-ai": [
+    {
+      "src": "/projects/sewak-ai/ai-workspace.08de4fb605.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "Sewak concept preview with AI chat, agents and a local model selector",
+      "caption": "Private AI workspace"
+    },
+    {
+      "src": "/projects/sewak-ai/research.762e1acef3.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "Sewak concept preview showing a research request, document, sources and notes",
+      "caption": "Research workspace"
+    },
+    {
+      "src": "/projects/sewak-ai/local-models.5ebcdf761a.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "Sewak concept preview with a model cookbook, hardware compatibility and model routing",
+      "caption": "Local model management"
+    }
+  ],
+  "tradellm": [
+    {
+      "src": "/projects/tradellm/trading-analysis.6c0da7fd40.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "TradeLLM concept preview with a market chart, WAIT signal and risk analysis",
+      "caption": "Trading analysis workspace"
+    },
+    {
+      "src": "/projects/tradellm/options-planner.20e67b565c.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "TradeLLM concept preview with an Indian option chain and risk-check panel",
+      "caption": "Indian options planner"
+    },
+    {
+      "src": "/projects/tradellm/chart-analysis.8183d4f1d8.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "TradeLLM concept preview showing a chart, quantitative cross-checks and analysis notes",
+      "caption": "AI chart analysis"
+    }
+  ],
+  "expenses-tracker": [
+    {
+      "src": "/projects/expenses-tracker/expense-dashboard.8d5a497e3e.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "ExpensesFlow concept preview with team expenses, category spending and approvals",
+      "caption": "Team expense dashboard"
+    },
+    {
+      "src": "/projects/expenses-tracker/expense-approval.a6e44f1192.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "ExpensesFlow concept preview with an expense form and manager approval queue",
+      "caption": "Expense submission and approval"
+    },
+    {
+      "src": "/projects/expenses-tracker/monthly-report.a3664c300f.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "ExpensesFlow concept preview with spending trends, category breakdown and report exports",
+      "caption": "Monthly expense report"
+    }
+  ],
+  "pridito": [
+    {
+      "src": "/projects/pridito/living-storyboard.47e3b96f7c.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "Pridito concept preview with a creative brief, scene cards and a video preview",
+      "caption": "Living storyboard"
+    },
+    {
+      "src": "/projects/pridito/storyboard-planning.2ffd3e0beb.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "Pridito concept preview with four scenes, a script draft and human review",
+      "caption": "Storyboard planning"
+    },
+    {
+      "src": "/projects/pridito/video-production.050a9b09ff.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "Pridito concept preview showing assets, narration, captions and rendering stages",
+      "caption": "AI video production"
+    }
+  ],
+  "connectllm": [
+    {
+      "src": "/projects/connectllm/provider-gateway.e92184c3cf.webp",
+      "width": 1568,
+      "height": 1003,
+      "alt": "ConnectLLM concept preview connecting one API gateway to multiple providers and a management dashboard",
+      "caption": "Multi-provider AI gateway"
+    }
+  ]
+}

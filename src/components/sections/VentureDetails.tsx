@@ -1,11 +1,13 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
-import { gsap } from "@/lib/gsap";
 import { qualityStore } from "@/lib/tier";
 import { site } from "@/content/site";
 import { Eyebrow } from "@/components/ui/Section";
-import { Counter } from "@/components/ui/Counter";
+import { PortfolioImage } from "@/components/ui/PortfolioImage";
+import { FixoLinks } from "@/components/ui/FixoLinks";
+import { EditraaLinks } from "@/components/ui/EditraaLinks";
+import projectImages from "@/content/project-images.json";
 import { ClayIcon } from "@/components/clay/icons";
 import { ClayLetters } from "@/components/clay/ClayLetters";
 import { Mascot } from "@/components/mascot/Mascot";
@@ -13,111 +15,63 @@ import { cn } from "@/lib/cn";
 
 /* ───────────────────────── FIXO ───────────────────────── */
 
-/** FIXO popup content: mint clay map with bouncing city pins and a self-drawing dotted trail. */
+/** A concise venture overview, with Priya's business role and official FIXO channels. */
 export function FixoDetail() {
   const f = site.fixo;
-  const map = useRef<HTMLDivElement>(null);
-  const [l, a, p] = f.cities;
-  const trail = `M${l.x} ${l.y * 0.7}Q${(l.x + a.x) / 2} ${l.y * 0.7 - 16} ${a.x} ${a.y * 0.7}Q${(a.x + p.x) / 2 + 2} ${a.y * 0.7 + 6} ${p.x} ${p.y * 0.7}`;
-
-  useEffect(() => {
-    const el = map.current;
-    if (!el) return;
-    const q = qualityStore.get();
-    if (q.reduced || q.tier === "low") return;
-    const pins = el.querySelectorAll("[data-pin]");
-    const labels = el.querySelectorAll("[data-pin-label]");
-    const mask = el.querySelector("[data-trail-mask]");
-    const ctx = gsap.context(() => {
-      gsap.set(pins, { y: -160, opacity: 0 });
-      gsap.set(labels, { scale: 0, opacity: 0 });
-      if (mask) gsap.set(mask, { strokeDashoffset: 1 });
-      const tl = gsap.timeline({ delay: 0.45 });
-      pins.forEach((pin, i) => {
-        const t = i * 0.45;
-        tl.to(pin, { y: 0, opacity: 1, duration: 0.45, ease: "power2.in" }, t)
-          .to(pin, { scaleY: 0.7, scaleX: 1.25, transformOrigin: "50% 100%", duration: 0.08 }, t + 0.45)
-          .to(pin, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "elastic.out(1, 0.4)" }, t + 0.53)
-          .to(labels[i], { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, t + 0.5);
-      });
-      if (mask) tl.to(mask, { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" }, 0.5);
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
+  const preview = projectImages.fixo[0];
   return (
-    <div data-inview="true" className="px-5 pb-6 pt-10 sm:px-8 md:px-12 md:pt-12">
-      <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
-        <div>
-          <Eyebrow tone="white">
-            <ClayIcon name="pin" size={20} /> Co-Founder · Business Development
-          </Eyebrow>
-          <h3 id="exp-modal-title" className="mt-4 font-display text-[3.2rem] md:text-7xl">
-            {f.title}
-          </h3>
-          <p className="mt-2 font-display text-2xl font-semibold">{f.tagline}</p>
-          <p className="mt-3 max-w-2xl">{f.description}</p>
+    <div data-inview="true" className="px-5 pb-6 pt-14 sm:px-8 md:px-10">
+      <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="min-w-0">
+          <Eyebrow tone="white"><ClayIcon name="handshake" size={20} /> Co-Founder &middot; Current</Eyebrow>
+          <h3 id="exp-modal-title" className="mt-4 font-display text-5xl font-bold sm:text-6xl">{f.title}</h3>
+          <p className="mt-2 font-display text-xl font-semibold sm:text-2xl">{f.tagline}</p>
+          <p className="mt-3 text-cocoa-soft">{f.description}</p>
+          <ul aria-label="Service areas" className="mt-4 flex flex-wrap gap-2">
+            {f.cities.map(city => <li key={city} className="clay clay--pill tone-white inline-flex items-center gap-1.5 px-3 py-1 text-sm font-semibold"><ClayIcon name="pin" size={17} />{city}</li>)}
+          </ul>
+          <div className="mt-5"><FixoLinks /></div>
         </div>
-        <div className="mx-auto hidden w-36 lg:block">
-          <Mascot pose="holdingPin" />
-        </div>
-      </div>
-
-      <div className="clay clay--card tone-white mx-auto mt-8 max-w-3xl p-3 md:p-6">
-        <div ref={map} className="relative aspect-[10/7] w-full">
-          <svg viewBox="0 0 100 70" className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <defs>
-              <radialGradient id="fixo-land" cx="35%" cy="25%" r="80%">
-                <stop offset="0" stopColor="#F4FFF9" />
-                <stop offset=".6" stopColor="#DDF3E8" />
-                <stop offset="1" stopColor="#B4DECA" />
-              </radialGradient>
-              <mask id="fixo-mask">
-                <path data-trail-mask d={trail} pathLength={1} strokeDasharray="1 1" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
-              </mask>
-            </defs>
-            <path d="M6 30C4 14 22 6 40 9s30-4 44 4 14 22 10 34-16 20-34 18-26 4-40-4S8 46 6 30z" fill="url(#fixo-land)" />
-            <path d="M10 52q18-10 34-4t28-2 22-8" stroke="#BFD6F5" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".9" />
-            <path d="M10 52q18-10 34-4t28-2 22-8" stroke="#fff" strokeWidth=".8" fill="none" strokeLinecap="round" opacity=".8" transform="translate(-.3 -.6)" />
-            <ellipse cx="30" cy="20" rx="9" ry="4" fill="#fff" opacity=".5" />
-            <circle cx="56" cy="28" r="3" fill="#BFE5D3" />
-            <circle cx="74" cy="22" r="2" fill="#BFE5D3" />
-            <path d={trail} stroke="#F28B6B" strokeWidth="1.8" strokeDasharray="0.1 3.4" strokeLinecap="round" fill="none" mask="url(#fixo-mask)" />
-          </svg>
-          {f.cities.map((c, i) => (
-            <div key={c.name} className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={{ left: `${c.x}%`, top: `${c.y}%` }}>
-              <div data-pin className="relative">
-                <div className={`idle-bob idle-d${i + 1}`}>
-                  <ClayIcon name="pin" size={44} className="md:h-14 md:w-14" />
-                </div>
-              </div>
-              <span data-pin-label className="clay clay--pill tone-cream absolute top-full mt-1 whitespace-nowrap px-3 py-1 font-display text-sm font-bold md:text-base">
-                {c.name}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-5 grid grid-cols-3 gap-3 md:gap-5">
-        {f.stats.map((s) => (
-          <div key={s.label} data-jelly className="clay clay--tile tone-white flex flex-col items-center p-3 text-center md:p-5">
-            <Counter immediate value={s.value} suffix={s.suffix} className="text-[2rem] leading-none text-cocoa md:text-5xl" />
-            <span className="mt-1 text-[13px] font-semibold leading-snug md:text-base">{s.label}</span>
+        <figure className="clay clay--tile tone-white min-w-0 p-3">
+          <div className="relative overflow-hidden rounded-2xl bg-[#f8f5f0]">
+            <PortfolioImage src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 1024px) 90vw, 540px" quality={85} className="h-auto w-full object-contain" />
           </div>
-        ))}
+          <figcaption className="px-1 pb-1 pt-3 text-sm font-semibold text-cocoa-soft">FIXO platform &middot; Concept preview</figcaption>
+        </figure>
       </div>
 
-      <ul className="mt-5 grid gap-4 md:grid-cols-3">
-        {f.bullets.map((b) => (
-          <li key={b.text} data-jelly className="clay clay--tile tone-cream flex items-start gap-4 p-5">
-            <span className="clay clay--blob tone-mint flex h-14 w-14 shrink-0 items-center justify-center">
-              <ClayIcon name={b.icon} size={36} />
-            </span>
-            <span className="pt-1 font-semibold">{b.text}</span>
-          </li>
-        ))}
-      </ul>
+      <section aria-labelledby="fixo-role-title" className="clay clay--tile tone-white mt-6 p-5 sm:p-6">
+        <p className="text-sm font-bold uppercase tracking-wide text-cocoa-soft">My contribution</p>
+        <h4 id="fixo-role-title" className="mt-1 font-display text-2xl font-bold">Business Operations & Development</h4>
+        <p className="mt-2 max-w-4xl text-cocoa-soft">{f.role}</p>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+          {f.responsibilities.map(responsibility => (
+            <li key={responsibility.title} className="flex items-start gap-3 rounded-2xl bg-[#f3f8f2] p-4">
+              <span className="clay clay--blob tone-mint flex h-11 w-11 shrink-0 items-center justify-center"><ClayIcon name={responsibility.icon} size={27} /></span>
+              <div className="min-w-0">
+                <h5 className="font-display text-lg font-bold leading-snug">{responsibility.title}</h5>
+                <p className="mt-1 text-base text-cocoa-soft">{responsibility.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="fixo-service-title" className="mt-6 grid gap-4 md:grid-cols-[1.3fr_1fr]">
+        <div className="clay clay--tile tone-cream p-5 sm:p-6">
+          <h4 id="fixo-service-title" className="font-display text-xl font-bold">Making everyday home help simpler</h4>
+          <p className="mt-2 text-cocoa-soft">{f.booking}</p>
+          <ul aria-label="Example home services" className="mt-4 flex flex-wrap gap-2">
+            {f.services.map(service => <li key={service} className="rounded-full bg-white/75 px-3 py-1.5 text-sm font-semibold">{service}</li>)}
+          </ul>
+        </div>
+        <div className="clay clay--tile tone-sky flex flex-col justify-center p-5 sm:p-6">
+          <ClayIcon name="phone" size={32} />
+          <h4 className="mt-3 font-display text-xl font-bold">Building the next chapter</h4>
+          <p className="mt-2 text-cocoa-soft">{f.appStatus}</p>
+          <p className="mt-2 text-sm font-semibold">Bookings are currently available through WhatsApp.</p>
+        </div>
+      </section>
     </div>
   );
 }
@@ -208,21 +162,7 @@ export function EditraaDetail() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <a href={e.website.url} target="_blank" rel="noopener noreferrer" className="clay clay--button tone-coral inline-flex min-h-12 items-center gap-2 px-6 py-3 font-display text-lg font-bold">
-              Visit {e.website.label}
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-            <a href={e.instagram.url} target="_blank" rel="noopener noreferrer" className="clay clay--button tone-white inline-flex min-h-12 items-center gap-2 px-6 py-3 font-display text-lg font-bold">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="6" fill="none" stroke="#C2476A" strokeWidth="2.6" />
-                <circle cx="12" cy="12" r="4" fill="none" stroke="#C2476A" strokeWidth="2.6" />
-                <circle cx="17.2" cy="6.8" r="1.4" fill="#C2476A" />
-              </svg>
-              {e.instagram.label}
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </div>
+          <div className="mt-6"><EditraaLinks /></div>
         </div>
         <div className="mx-auto w-40 md:w-52">
           <Mascot pose="holdingClapper" />

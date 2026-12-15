@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import { site } from "@/content/site";
+import { ButtonEffects } from "@/components/motion/ButtonEffects";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -43,8 +44,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-/** Runs before paint: skip the intro if already seen this session or motion is reduced. */
-const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('py-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='skip'}}catch(e){}`;
+/** Runs before paint: returning visitors can go straight to the homepage. */
+const introScript = `try{if(sessionStorage.getItem('py-intro'))document.documentElement.dataset.intro='skip'}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -52,10 +53,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
-          <style>{`#preloader{display:none!important}`}</style>
+          <style>{`#preloader,.image-skeleton{display:none!important}`}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      {/* Browser extensions can add body attributes (for example cz-shortcut-listen) before hydration. */}
+      <body suppressHydrationWarning><ButtonEffects />{children}</body>
     </html>
   );
 }

@@ -50,6 +50,8 @@ export type SectionId =
   | "projects"
   | "contact";
 
+export type JourneySceneName = "education" | "development" | "management" | "operations" | "editing";
+
 export type ExperienceItem = {
   no: string;
   name: string;
@@ -70,15 +72,16 @@ export type ExperienceItem = {
 };
 
 export type ProjectItem = {
+  id: string;
   title: string;
   category: string;
   description: string;
+  status: string;
   tags: string[];
   live: string;
   code: string;
   video: string;
   thumbnail: string;
-  placeholder: boolean;
   tone: Tone;
 };
 
@@ -137,150 +140,170 @@ export const site = {
     contact: "pink",
   } satisfies Record<SectionId, Tone>,
 
+  intro: {
+    heading: "Welcome to my portfolio",
+    emoji: "👋",
+  },
+
   hero: {
     greetings: { morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening" },
     headline: ["Hi,", "I'm", "Priya!"],
-    rolePrefix: "A professional",
-    role: "Full Stack Developer",
+    rolePrefix: "A",
+    role: "Software Developer",
+    secondaryRole: "Entrepreneur",
     description:
-      "I craft modern, fully responsive websites and web applications with clean, efficient code and a strong focus on user experience. Dedicated to delivering high-quality, impactful digital solutions.",
-    specialties: [
-      { label: "Frontend", icon: "code", tone: "sky" },
-      { label: "Backend", icon: "server", tone: "butter" },
-      { label: "Database", icon: "database", tone: "lavender" },
-      { label: "Responsive Design", icon: "phone", tone: "mint" },
-    ] satisfies { label: string; icon: IconName; tone: Tone }[],
-    stats: [
-      { value: 3, suffix: "+", label: "Years Experience", icon: "code", color: "#3E6DB0", tone: "sky" },
-      { value: 50, suffix: "+", label: "Projects Completed", icon: "layers", color: "#6E52BE", tone: "lavender" },
-      { value: 20, suffix: "+", label: "Happy Clients", icon: "people", color: "#3D8A66", tone: "mint" },
-      { value: 10, suffix: "+", label: "Technologies Used", icon: "medal", color: "#B07A12", tone: "butter" },
-    ] satisfies { value: number; suffix: string; label: string; icon: IconName; color: string; tone: Tone }[],
-    resumeCta: "View Resume",
-    /** Add your resume link (e.g. a Google Drive PDF). Until then the button shows "coming soon". */
-    resumeUrl: "TODO_RESUME_URL",
-    resumeSoon: "Resume coming soon!",
-    hireCta: "Hire Me",
+      "I create modern websites, web applications, and digital solutions while exploring new ideas, building businesses, and turning creative concepts into reality.",
+    contactCta: "Contact Me",
+    resumeCta: "View My Resume",
+    resumeUrl: "https://canva.link/1oxi7329hq09pt4",
+    resumeEmbedUrl: "https://www.canva.com/design/DAGhBkmNZNQ/TIYEJgHvShqdrZqymMUU1w/view?embed",
     badges: [
       { label: "Co-Founder · FIXO", tone: "mint" },
       { label: "Founder · Editraa", tone: "lavender" },
     ] satisfies { label: string; tone: Tone }[],
   },
 
-  marquee: ["BUSINESS DEVELOPMENT", "SOFTWARE", "VIDEO", "SOCIAL MEDIA"],
-
   about: {
     titleStart: "About",
     titleHighlight: "Me",
     greeting: "Nice to meet you!",
     hello: "Hello!",
-    highlights: [
-      { title: "Education", text: "12th Commerce from Kendriya Vidyalaya | Pursuing BCA from IGNOU", icon: "cap", tone: "sky" },
-      { title: "Experience", text: "3+ years coding experience | 2 years in web development", icon: "code", tone: "mint" },
-      { title: "Approach", text: "Problem solver | Clean code advocate | Continuous learner", icon: "bulb", tone: "butter" },
-      { title: "Vision", text: "Combine technical skills with business acumen for impactful solutions", icon: "briefcase", tone: "lavender" },
-    ] satisfies { title: string; text: string; icon: IconName; tone: Tone }[],
     /** **bold** and [[highlighted]] words are styled automatically. */
-    bio: [
-      "Hi, I'm **Priya Yadav**. I completed my schooling at **Kendriya Vidyalaya** up to 12th grade, choosing **Commerce** as my stream. However, my curiosity for coding began much earlier back in 10th grade when I discovered [[Python]].",
-      "Over the next two years, I deeply explored Python, building a strong foundation in programming. My passion then shifted toward web development. I taught myself [[HTML]], [[CSS]], [[JavaScript]], and [[React.js]], as well as styling libraries like [[Tailwind CSS]]. Currently, I am expanding my knowledge in back-end development, working with [[Node.js]] and [[TypeScript]], continuously upgrading my skills.",
-      "I'm pursuing my Bachelor's degree in Computer Applications (BCA) from **IGNOU** (Indira Gandhi National Open University). Alongside my studies, I actively work as a freelance web developer and contribute to large-scale, real-world projects. Beyond coding, I have a strong interest in business and entrepreneurship, and I'm driven by a mindset to build and grow in that direction.",
-    ],
+    intro:
+      "Hi, I'm **Priya Yadav**, a [[Software Developer]] and [[Entrepreneur]] passionate about technology, creativity, and building meaningful solutions. I enjoy developing digital products, exploring new ideas, and building businesses.",
+    education: {
+      title: "Education & Journey",
+      emoji: "🎓",
+      text:
+        "I completed my schooling at **Kendriya Vidyalaya** with **Commerce** as my stream. My interest in programming began in 10th grade when I discovered [[Python]]. Since then, I have continued exploring software development and modern technologies. Currently, I'm pursuing a **Bachelor of Computer Applications (BCA) from IGNOU**.",
+    },
+    development: {
+      title: "Skills & Development",
+      emoji: "💻",
+      text:
+        "I specialize in building modern, responsive websites and web applications. My experience includes [[frontend and backend development]], [[UI/UX design]], and creating user-friendly digital experiences.",
+      technologiesLabel: "Technologies:",
+      technologies: ["React.js", "Next.js", "React Native", "JavaScript", "TypeScript", "Python", "Node.js", "FastAPI", "Tailwind CSS", "Framer Motion", "Git & GitHub"],
+    },
+    experience: {
+      title: "Professional Experience",
+      emoji: "💼",
+      intro: "I have gained practical experience working on real-world software projects and collaborating with teams.",
+      items: [
+        { name: "AICTUM", text: "Worked as a Software Developer, contributing to website development and modern frontend experiences." },
+        { name: "Princehub", text: "Worked in Software Development and Business Management." },
+        { name: "Freelance Work", text: "Building websites and web applications for clients and businesses." },
+      ],
+    },
+    ventures: {
+      title: "Business & Entrepreneurship",
+      emoji: "🚀",
+      items: [
+        {
+          title: "Fixo – Co-Founder",
+          text: "I manage business operations, customer and workforce coordination, daily activities, and business development, contributing to the overall growth of Fixo.",
+          icon: "handshake",
+          tone: "mint",
+        },
+        {
+          title: "Editraa – Founder",
+          text: "My creative video editing venture, providing video editing solutions for businesses, brands, content creators, and individuals.",
+          icon: "clapper",
+          tone: "lavender",
+        },
+      ] satisfies { title: string; text: string; icon: IconName; tone: Tone }[],
+    },
+    vision: {
+      title: "My Vision",
+      emoji: "✨",
+      text:
+        "I believe in **continuous learning**, **creativity**, and turning ideas into reality. My goal is to grow as a [[Software Developer and Entrepreneur]] while building impactful digital solutions and successful ventures.",
+    },
   },
 
   journey: {
-    title: "My journey so far",
-    intro: "Tap a card to peek inside.",
+    title: "My Career Journey",
+    subtitle: "A journey of learning, building and growing...",
     roles: [
       {
-        org: "Editraa",
-        role: "Founder",
-        period: "",
-        icon: "clapper",
-        tone: "lavender",
-        current: true,
-        // Priya: review and refine
-        bullets: [
-          "Started my own video-editing agency.",
-          "Lead the team that edits videos for clients.",
-          "Work on a freelance basis and through packages.",
-        ],
+        org: "Education",
+        scene: "education",
+        role: "Bachelor of Computer Applications",
+        description: "Indira Gandhi National Open University (IGNOU)",
+        status: "Ongoing",
+        icon: "cap",
+        tone: "sky",
       },
       {
-        org: "FIXO",
-        role: "Co-Founder · Business Development",
-        period: "",
-        icon: "handshake",
-        tone: "mint",
-        current: true,
-        // Priya: review and refine
-        bullets: [
-          "Lead business development for a home-services platform.",
-          "Help onboard local partners and grow in new cities.",
-          "Live in Lucknow, Arrah and Patna.",
-        ],
+        org: "AICTUM",
+        scene: "development",
+        role: "Software Developer",
+        description: "Professional experience in website and frontend development.",
+        status: "",
+        icon: "laptop",
+        tone: "peach",
       },
       {
         org: "PrinceHub",
-        role: "Software Engineer",
-        period: "",
+        scene: "management",
+        role: "Software Developer & Business Management",
+        description: "Experience in software development and business activities.",
+        status: "",
         icon: "code",
-        tone: "sky",
-        current: false,
-        // Priya: review and refine
-        bullets: ["Worked as a software engineer.", "Built web features with modern JavaScript tooling."],
+        tone: "butter",
       },
       {
-        org: "Aictum",
-        role: "Software Developer",
-        period: "",
-        icon: "laptop",
-        tone: "peach",
-        current: false,
-        // Priya: review and refine
-        bullets: ["Worked as a software developer.", "Shipped features as part of the product team."],
+        org: "Fixo",
+        scene: "operations",
+        role: "Co-Founder · Business Operations & Management",
+        description: "Managing business operations and development.",
+        status: "Current",
+        icon: "handshake",
+        tone: "mint",
       },
       {
-        org: "ReactJsOfficial",
-        role: "Social Media Manager",
-        period: "",
-        icon: "megaphone",
-        tone: "pink",
-        current: false,
-        // Priya: review and refine
-        bullets: ["Managed social media for a developer community.", "Planned and published content."],
+        org: "Editraa",
+        scene: "editing",
+        role: "Founder · Creative Business",
+        description: "Building a video editing venture for brands, businesses and creators.",
+        status: "Current",
+        icon: "clapper",
+        tone: "lavender",
       },
     ] satisfies {
       org: string;
       role: string;
-      period: string;
+      description: string;
+      status: "Ongoing" | "Current" | "";
+      scene: JourneySceneName;
       icon: IconName;
       tone: Tone;
-      current: boolean;
-      bullets: string[];
     }[],
   },
 
   fixo: {
     title: "FIXO",
-    tagline: "Home services, made friendly.",
+    tagline: "Jab Ghar Bulaye, FIXO Aaye.",
     description:
-      "FIXO connects customers with trusted local workers for everyday home services. I lead business development as Co-Founder.",
-    cities: [
-      { name: "Lucknow", x: 22, y: 40 },
-      { name: "Arrah", x: 66, y: 62 },
-      { name: "Patna", x: 82, y: 50 },
-    ],
-    stats: [
-      { value: 200, suffix: "+", label: "customers (Lucknow)" },
-      { value: 100, suffix: "+", label: "partners (Lucknow)" },
-      { value: 3, suffix: "", label: "cities live" },
-    ],
-    bullets: [
-      { icon: "handshake", text: "Partner onboarding: bringing local workers onto the platform." },
-      { icon: "megaphone", text: "Market expansion: helping FIXO grow city by city." },
-      { icon: "pin", text: "Working with operations to keep things running smoothly." },
-    ] satisfies { icon: IconName; text: string }[],
+      "A local home-services venture connecting customers with skilled professionals for repairs, maintenance and everyday home needs.",
+    cities: ["Lucknow", "Patna", "Arrah"],
+    services: ["Electrical & plumbing", "AC & appliance repair", "Carpentry", "Home cleaning"],
+    role: "As Co-Founder, I manage business operations, customer and workforce coordination, daily activities, and business development to support FIXO’s growth.",
+    responsibilities: [
+      { icon: "briefcase", title: "Business operations", text: "Manage daily activities and workflows to keep service operations organised." },
+      { icon: "people", title: "Customer & partner coordination", text: "Coordinate with customers and local service professionals throughout the service process." },
+      { icon: "handshake", title: "Partner onboarding", text: "Help local workers join the network and coordinate with the team." },
+      { icon: "megaphone", title: "Business development", text: "Work on partnerships, local reach and opportunities for the venture to grow." },
+    ] satisfies { icon: IconName; title: string; text: string }[],
+    booking: "Customers share their requirement on WhatsApp. The FIXO team confirms the work, coordinates a suitable local professional and follows up through completion.",
+    appStatus: "Customer and Partner apps are in development and coming soon.",
+    // Official website and company LinkedIn page identify these brand channels.
+    links: [
+      { platform: "website", label: "Visit website", url: "https://fixoservice.in" },
+      { platform: "instagram", label: "Instagram", url: "https://www.instagram.com/fixoservice.in/" },
+      { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/fixoservices/" },
+      { platform: "whatsapp", label: "WhatsApp", url: "https://wa.me/919162701198" },
+    ] satisfies { platform: "website" | "instagram" | "linkedin" | "whatsapp"; label: string; url: string }[],
   },
 
   editraa: {
@@ -326,7 +349,7 @@ export const site = {
   contact: {
     eyebrow: "Contact",
     title: "Let's build something great together!",
-    body: "Partnerships, product work or a video project. My inbox is open.",
+    body: "Have a project in mind? Let's connect and turn your ideas into reality.",
     info: {
       title: "Contact Information",
       emailLabel: "Email",
@@ -344,6 +367,7 @@ export const site = {
       subject: { label: "Subject", placeholder: "Subject" },
       message: { label: "Message", placeholder: "Your Message" },
       button: "Send Message",
+      opening: "Opening email...",
       success: "Thanks! Opening your email app…",
       errorRequired: "Please fill this in",
       errorEmail: "Please enter a valid email",
@@ -386,16 +410,16 @@ export const site = {
         role: "Co-Founder",
         focus: "Business Operations & Management",
         description:
-          "Co-leading business operations, managing daily workflows, coordinating teams, and overseeing business growth and operational activities.",
+          "Co-founded a home-services venture connecting customers with local professionals. I manage daily operations, customer and worker coordination, and business development.",
         responsibilities: [
-          "Co-leading overall business operations",
-          "Managing daily workflows",
-          "Coordinating teams",
-          "Overseeing business growth and operational activities",
+          "Managing daily business operations and workflows",
+          "Coordinating customers and service professionals",
+          "Supporting partner onboarding and team coordination",
+          "Developing partnerships and business growth opportunities",
         ],
-        categories: ["Entrepreneurship", "Business Management"],
-        skills: ["Business Operations", "Team Coordination", "Workflow Management", "Business Growth"],
-        period: "",
+        categories: ["Home Services", "Entrepreneurship"],
+        skills: ["Business Operations", "Customer Coordination", "Partner Management", "Business Development"],
+        period: "Current",
         icon: "handshake",
         tone: "mint",
         detail: "fixo",
@@ -417,7 +441,7 @@ export const site = {
         ],
         categories: ["Entrepreneurship", "Creative Services", "Video Editing"],
         skills: ["Video Editing", "Client Management", "Creative Direction", "Business Management"],
-        period: "",
+        period: "Current",
         icon: "clapper",
         tone: "lavender",
         detail: "editraa",
@@ -471,24 +495,8 @@ export const site = {
   projects: {
     titleStart: "My",
     titleHighlight: "Projects",
-    intro: "Swipe, drag or use the arrows to explore. Tap a video project to watch it.",
+    intro: "Explore my work across AI, web, mobile and automation. Open a project to see the full story.",
     allLabel: "All",
-    comingSoon: "Coming soon",
-    /**
-     * HOW TO ADD A PROJECT: copy one item, set placeholder: false and fill in:
-     *  - category: any text ("Web App", "Website", "Video Project"…). Filter pills are built from these.
-     *  - live / code: links (leave "" to hide the button)
-     *  - video: an .mp4 link OR a YouTube link (leave "" if none)
-     *  - thumbnail: an image link for the card screen (optional; leave "" for the clay pattern)
-     * Placeholder items are only shown while there are no real projects.
-     */
-    items: [
-      { title: "Project 01", category: "Web App", description: "Project details coming soon.", tags: ["React.js", "Node.js"], live: "", code: "", video: "", thumbnail: "", placeholder: true, tone: "peach" },
-      { title: "Project 02", category: "Website", description: "Project details coming soon.", tags: ["Next.js", "Tailwind CSS"], live: "", code: "", video: "", thumbnail: "", placeholder: true, tone: "mint" },
-      { title: "Project 03", category: "Video Project", description: "Project video coming soon.", tags: ["Video"], live: "", code: "", video: "", thumbnail: "", placeholder: true, tone: "lavender" },
-      { title: "Project 04", category: "Web App", description: "Project details coming soon.", tags: ["TypeScript", "MongoDB"], live: "", code: "", video: "", thumbnail: "", placeholder: true, tone: "sky" },
-      { title: "Project 05", category: "Website", description: "Project details coming soon.", tags: ["JavaScript", "Appwrite"], live: "", code: "", video: "", thumbnail: "", placeholder: true, tone: "butter" },
-    ] as ProjectItem[], // TODO_PROJECTS: replace with real projects
   },
   footer: {
     year: "2026",

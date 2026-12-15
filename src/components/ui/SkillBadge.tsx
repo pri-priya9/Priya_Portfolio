@@ -7,7 +7,7 @@ export type SkillBadgeData = { label: string; short: string; color: string };
 export function SkillBadge({ s, size }: { s: SkillBadgeData; size: string }) {
   return (
     <span
-      className="relative flex items-center justify-center rounded-full font-display font-bold text-cocoa"
+      className="skill-badge relative flex items-center justify-center rounded-full font-display font-bold text-cocoa"
       style={
         {
           width: size,

@@ -1,26 +1,4 @@
-import { createStore } from "./store";
-
-const KEY = "py-sound";
-export const soundOn = createStore<boolean>(false);
 let ctx: AudioContext | null = null;
-
-export function initSound(): void {
-  try {
-    soundOn.set(sessionStorage.getItem(KEY) === "1");
-  } catch {
-    /* storage blocked */
-  }
-}
-
-export function setSound(on: boolean): void {
-  soundOn.set(on);
-  try {
-    sessionStorage.setItem(KEY, on ? "1" : "0");
-  } catch {
-    /* ignore */
-  }
-  if (on) play("boing");
-}
 
 function audio(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -33,9 +11,8 @@ function audio(): AudioContext | null {
   return ctx;
 }
 
-/** Tiny synthesized clay sounds. No audio files. */
+/** Always-on synthesized clay sounds, activated by browser interaction. No audio files. */
 export function play(kind: "pop" | "boing"): void {
-  if (!soundOn.get()) return;
   const a = audio();
   if (!a) return;
   const t = a.currentTime;
